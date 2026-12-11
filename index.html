@@ -522,13 +522,13 @@
             </div>
             <div class="header-actions">
                 <button onclick="refreshData()" class="btn-amber" title="Actualizar datos para ver los cambios ingresados por el administrador">🔄 Actualizar</button>
-                <button onclick="saveToAuditoriaInternaFolder()" class="btn-green" title="Guardar cambios directamente en el archivo seleccionado">💾 Guardar Cambios</button>
-                <button onclick="createDesktopShortcutScript()" class="btn-sec" title="Crear acceso directo en el escritorio Auditorias Internas FH 2026-27">🖥️ Crear Acceso Directo</button>
-                <button onclick="document.getElementById('importJsonFile').click()" class="btn-sec" title="Cargar respaldo guardado">Importar Datos</button>
+                <button onclick="saveToAuditoriaInternaFolder()" class="btn-green" data-admin-only="true" title="Guardar cambios directamente en el archivo seleccionado">💾 Guardar Cambios</button>
+                <button onclick="createDesktopShortcutScript()" class="btn-sec" title="Descargar script para crear acceso directo en el escritorio">🖥️ Crear Acceso Directo</button>
+                <button onclick="document.getElementById('importJsonFile').click()" class="btn-sec" data-admin-only="true" title="Cargar respaldo guardado">Importar Datos</button>
                 <input type="file" id="importJsonFile" accept=".json" style="display:none" onchange="importDataJSON(event)">
                 
                 <button onclick="openCriteriaModal()" class="btn-purple" title="Criterios de Rechazo y Acreditación de Dominio">📋 Criterios y Promedios</button>
-                <button onclick="openChangePasswordModal()" class="btn-sec">Cambiar Clave</button>
+                <button onclick="openChangePasswordModal()" class="btn-sec" data-admin-only="true">Cambiar Clave</button>
                 <button onclick="openEmailReportModal()" class="btn-amber">Reporte de Auditoría Interna</button>
                 <button onclick="downloadCodeHTML()" class="btn-sec" style="border-color:#2563eb; color:#2563eb;" title="Descargar app para uso offline">Descargar Código (.html)</button>
                 <button onclick="handleLogout()" class="btn-danger">Salir</button>
@@ -545,7 +545,7 @@
                     </label>
                     <div class="upload-info">
                         <span id="loadedFilesCount">6 registros cargados</span>
-                        <button onclick="confirmClearData()" class="btn-danger" style="padding: 3px 6px; font-size: 10px;">Borrar Todo</button>
+                        <button onclick="confirmClearData()" class="btn-danger" data-admin-only="true" style="padding: 3px 6px; font-size: 10px;">Borrar Todo</button>
                     </div>
 
                     <!-- INGRESO MANUAL DE DATOS -->
@@ -559,7 +559,10 @@
                             <select id="manualExec" style="width:100%; box-sizing:border-box; padding:4px; font-size:10px; border:1px solid #cbd5e1; border-radius:4px; background:#fff;"></select>
                             <input type="text" id="manualCompany" placeholder="Compañía..." style="width:100%; box-sizing:border-box; padding:4px; font-size:10px; border:1px solid #cbd5e1; border-radius:4px; background:#fff;">
                         </div>
-                        <button onclick="addManualInspection()" class="btn-primary" style="width:100%; padding:5px; font-size:10px;">+ Agregar Inspección Manual</button>
+                        <div style="margin-bottom:4px;">
+                            <input type="text" id="manualBroker" placeholder="Compañía / Corredor..." style="width:100%; box-sizing:border-box; padding:4px; font-size:10px; border:1px solid #cbd5e1; border-radius:4px; background:#fff;">
+                        </div>
+                        <button onclick="addManualInspection()" class="btn-primary" data-admin-only="true" style="width:100%; padding:5px; font-size:10px;">+ Agregar Inspección Manual</button>
                     </div>
                 </div>
 
@@ -576,7 +579,7 @@
                         
                         <div style="display:flex; gap:4px; margin-bottom:4px;">
                             <input type="text" id="newExecutiveInput" placeholder="Nuevo ejecutivo..." style="width:100%; padding:4px 8px; font-size:11px; border:1px solid #cbd5e1; border-radius:6px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addNewExecutiveManually();}">
-                            <button onclick="addNewExecutiveManually()" class="btn-primary" style="padding:4px 8px; font-size:10px; white-space:nowrap;">+ Agregar</button>
+                            <button onclick="addNewExecutiveManually()" class="btn-primary" data-admin-only="true" style="padding:4px 8px; font-size:10px; white-space:nowrap;">+ Agregar</button>
                         </div>
 
                         <div class="executives-selector-container" id="executivesCheckboxList"></div>
@@ -700,7 +703,7 @@
                     <h2 style="font-size:13px; font-weight:bold;">Matriz de Inspecciones Auditoradas</h2>
                     <div style="display:flex; gap:8px; align-items:center;">
                         <input type="text" id="searchInput" onkeyup="applyFilters()" placeholder="Buscar N°, Patente o Ejecutivo..." style="width:220px; padding:5px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:11px;">
-                        <button onclick="deleteSelectedRow()" class="btn-danger" style="padding:5px 10px; font-size:11px;" title="Eliminar fila seleccionada o buscada">🗑️ Eliminar Fila</button>
+                        <button onclick="deleteSelectedRow()" class="btn-danger" data-admin-only="true" style="padding:5px 10px; font-size:11px;" title="Eliminar fila seleccionada o buscada">🗑️ Eliminar Fila</button>
                     </div>
                 </div>
 
@@ -1013,7 +1016,7 @@
                 <div id="damagesMainContainer" class="hidden" style="background:#fef2f2; border:1px solid #fecdd3; padding:12px; border-radius:8px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                         <span style="font-size:10px; font-weight:bold; color:#be123c; text-transform:uppercase;">Detalle Avanzado / Hallazgos Críticos</span>
-                        <button type="button" onclick="addDamageRow()" class="btn-sec" style="background:#ffffff; color:#2563eb; border-color:#2563eb; font-weight:bold; padding:3px 8px; font-size:10px;">+ Agregar daño</button>
+                        <button type="button" onclick="addDamageRow()" class="btn-sec" data-admin-only="true" style="background:#ffffff; color:#2563eb; border-color:#2563eb; font-weight:bold; padding:3px 8px; font-size:10px;">+ Agregar daño</button>
                     </div>
                     
                     <div id="leftDamagesBox" style="background:transparent; border:none; padding:0;">
@@ -1063,7 +1066,7 @@
                     <button onclick="navigateModal(-1)" class="btn-sec">Anterior</button>
                     <button onclick="navigateModal(1)" class="btn-sec">Siguiente</button>
                 </div>
-                <button onclick="saveModalChanges()" class="btn-primary" style="width:auto;">Finalizar Evaluación</button>
+                <button onclick="saveModalChanges()" class="btn-primary" data-admin-only="true" style="width:auto;">Finalizar Evaluación</button>
             </div>
         </div>
     </div>
@@ -1145,18 +1148,22 @@
             if (savedParts) {
                 try {
                     const parsed = JSON.parse(savedParts);
-                    parsed.forEach(p => {
-                        if (!PARTS_OPTIONS.includes(p)) PARTS_OPTIONS.push(p);
-                    });
+                    if (Array.isArray(parsed)) {
+                        parsed.forEach(p => {
+                            if (p && !PARTS_OPTIONS.includes(p)) PARTS_OPTIONS.push(p);
+                        });
+                    }
                 } catch(e) {}
             }
             const savedDamages = localStorage.getItem("custom_damages_list");
             if (savedDamages) {
                 try {
                     const parsed = JSON.parse(savedDamages);
-                    parsed.forEach(d => {
-                        if (!DAMAGES_OPTIONS.includes(d)) DAMAGES_OPTIONS.push(d);
-                    });
+                    if (Array.isArray(parsed)) {
+                        parsed.forEach(d => {
+                            if (d && !DAMAGES_OPTIONS.includes(d)) DAMAGES_OPTIONS.push(d);
+                        });
+                    }
                 } catch(e) {}
             }
         }
@@ -1165,7 +1172,7 @@
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 const swCode = `
-                    const CACHE_NAME = 'auditoria-offline-v45';
+                    const CACHE_NAME = 'auditoria-offline-v47';
                     const urlsToCache = [location.href];
                     self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))); });
                     self.addEventListener('fetch', e => { e.respondWith(caches.match(e.request).then(response => response || fetch(e.request))); });
@@ -1222,32 +1229,19 @@
         }
 
         function applyUserPermissions() {
-            if (!isAdmin) {
-                const manualInspId = document.getElementById('manualInspId');
-                const manualPpu = document.getElementById('manualPpu');
-                const manualExec = document.getElementById('manualExec');
-                const manualCompany = document.getElementById('manualCompany');
-                if (manualInspId) manualInspId.disabled = true;
-                if (manualPpu) manualPpu.disabled = true;
-                if (manualExec) manualExec.disabled = true;
-                if (manualCompany) manualCompany.disabled = true;
-                
-                const excelInput = document.getElementById('excelFileInput');
-                if (excelInput) excelInput.disabled = true;
-                const borrarTodoBtn = document.querySelector('button[onclick="confirmClearData()"]');
-                if (borrarTodoBtn) borrarTodoBtn.style.display = 'none';
-                const addManualBtn = document.querySelector('button[onclick="addManualInspection()"]');
-                if (addManualBtn) addManualBtn.style.display = 'none';
-                const addExecBtn = document.querySelector('button[onclick="addNewExecutiveManually()"]');
-                if (addExecBtn) addExecBtn.style.display = 'none';
-                const newExecInput = document.getElementById('newExecutiveInput');
-                if (newExecInput) newExecInput.disabled = true;
-                
-                const saveBtn = document.querySelector('button[onclick="saveToAuditoriaInternaFolder()"]');
-                if (saveBtn) saveBtn.style.display = 'none';
-                const importBtn = document.querySelector('button[onclick*=\'importJsonFile\']');
-                if (importBtn) importBtn.style.display = 'none';
-            }
+            const adminFields = ['manualInspId', 'manualPpu', 'manualExec', 'manualCompany', 'manualBroker', 'excelFileInput', 'newExecutiveInput'];
+            adminFields.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.disabled = !isAdmin;
+            });
+
+            document.querySelectorAll('[data-admin-only="true"]').forEach(btn => {
+                btn.style.display = isAdmin ? '' : 'none';
+            });
+
+            document.querySelectorAll('#reviewModal input, #reviewModal select, #reviewModal textarea').forEach(el => {
+                el.disabled = !isAdmin;
+            });
         }
 
         async function refreshData() {
@@ -1274,7 +1268,10 @@
             }
         });
 
-        function openChangePasswordModal() { document.getElementById('changePasswordModal').classList.remove('hidden'); }
+        function openChangePasswordModal() {
+            if (!isAdmin) return;
+            document.getElementById('changePasswordModal').classList.remove('hidden');
+        }
         function closeChangePasswordModal() { document.getElementById('changePasswordModal').classList.add('hidden'); }
 
         function openCriteriaModal() {
@@ -1301,7 +1298,7 @@
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td style="padding:6px; border:1px solid #cbd5e1; font-weight:bold;">${exec}</td>
+                    <td style="padding:6px; border:1px solid #cbd5e1; font-weight:bold;">${escapeCompanyHtml(exec)}</td>
                     <td style="padding:6px; border:1px solid #cbd5e1; text-align:center;">${baseCount}</td>
                     <td style="padding:6px; border:1px solid #cbd5e1; text-align:center; font-weight:bold; color:#2563eb;">${sampleCount}</td>
                     <td style="padding:6px; border:1px solid #cbd5e1; text-align:center;">${pct}</td>
@@ -1312,6 +1309,7 @@
 
         function handlePasswordChange(e) {
             e.preventDefault();
+            if (!isAdmin) return;
             const rut = document.getElementById('changeRut').value.trim();
             const curPass = document.getElementById('changeCurrentPass').value.trim();
             const newPass = document.getElementById('changeNewPass').value.trim();
@@ -1340,11 +1338,13 @@
             if (saved) {
                 try {
                     const parsed = JSON.parse(saved);
-                    parsed.forEach(e => {
-                        if (!EXECUTIVE_LIST.some(ex => normalizeStr(ex) === normalizeStr(e))) {
-                            EXECUTIVE_LIST.push(e);
-                        }
-                    });
+                    if (Array.isArray(parsed)) {
+                        parsed.forEach(e => {
+                            if (e && !EXECUTIVE_LIST.some(ex => normalizeStr(ex) === normalizeStr(e))) {
+                                EXECUTIVE_LIST.push(e);
+                            }
+                        });
+                    }
                 } catch(err) {}
             }
         }
@@ -1420,18 +1420,20 @@
                 label.className = "exec-item";
                 label.innerHTML = `
                     <span style="display:flex; align-items:center; gap:6px; overflow:hidden; text-overflow:ellipsis;">
-                        <input type="checkbox" value="${exec}" class="exec-checkbox" checked onchange="applyFilters()"> ${exec}
+                        <input type="checkbox" value="${escapeCompanyHtml(exec)}" class="exec-checkbox" checked onchange="applyFilters()"> ${escapeCompanyHtml(exec)}
                     </span>
-                    <button type="button" onclick="event.stopPropagation(); removeExecutive('${exec}')" class="btn-danger" style="padding:0px 3px; font-size:8px; line-height:1; border-radius:3px;" title="Eliminar ejecutivo">✕</button>
+                    <button type="button" onclick="event.stopPropagation(); removeExecutive('${escapeCompanyHtml(exec)}')" class="btn-danger" data-admin-only="true" style="padding:0px 3px; font-size:8px; line-height:1; border-radius:3px;" title="Eliminar ejecutivo">✕</button>
                 `;
                 container.appendChild(label);
                 modalSelect.appendChild(new Option(exec, exec));
                 if (manualExecSelect) manualExecSelect.appendChild(new Option(exec, exec));
             });
             filterExecutiveListUI();
+            applyUserPermissions();
         }
 
         function addNewExecutiveManually() {
+            if (!isAdmin) return;
             const input = document.getElementById('newExecutiveInput');
             const name = (input.value || "").trim().replace(/\s+/g, " ");
             if (!name) { alert("Ingresa el nombre del ejecutivo."); input.focus(); return; }
@@ -1453,6 +1455,7 @@
         }
 
         function removeExecutive(execName) {
+            if (!isAdmin) return;
             if (confirm(`¿Deseas eliminar al ejecutivo "${execName}" de la lista?`)) {
                 EXECUTIVE_LIST = EXECUTIVE_LIST.filter(e => normalizeStr(e) !== normalizeStr(execName));
                 localStorage.setItem("custom_executives_list", JSON.stringify(EXECUTIVE_LIST));
@@ -1486,7 +1489,7 @@
                 return;
             }
             let html = '';
-            checkedBoxes.forEach(cb => { html += `<div style="padding:2px 0;">• ${cb.value}</div>`; });
+            checkedBoxes.forEach(cb => { html += `<div style="padding:2px 0;">• ${escapeCompanyHtml(cb.value)}</div>`; });
             box.innerHTML = html;
         }
 
@@ -1511,13 +1514,11 @@
             });
             const sorted = Array.from(compSet).sort((a, b) => a.localeCompare(b, "es"));
             
-            if (sel) {
-                const currentVal = sel.value;
-                sel.innerHTML = `<option value="ALL_PROP">Todas (60% Fal, 30% HDI, 10% Otr)</option>` + 
-                    sorted.map(c => `<option value="${escapeCompanyHtml(c)}">${escapeCompanyHtml(c)}</option>`).join('');
-                if (sorted.includes(currentVal) || currentVal === "ALL_PROP") {
-                    sel.value = currentVal;
-                }
+            const currentVal = sel.value;
+            sel.innerHTML = `<option value="ALL_PROP">Todas (60% Fal, 30% HDI, 10% Otr)</option>` + 
+                sorted.map(c => `<option value="${escapeCompanyHtml(c)}">${escapeCompanyHtml(c)}</option>`).join('');
+            if (sorted.includes(currentVal) || currentVal === "ALL_PROP") {
+                sel.value = currentVal;
             }
         }
 
@@ -1534,29 +1535,41 @@
         }
 
         function addManualInspection() {
+            if (!isAdmin) return;
             const idInput = document.getElementById('manualInspId');
             const ppuInput = document.getElementById('manualPpu');
             const execInput = document.getElementById('manualExec');
             const compInput = document.getElementById('manualCompany');
+            const brokerInput = document.getElementById('manualBroker');
 
             const idVal = (idInput.value || "").trim();
             const ppuVal = (ppuInput.value || "").trim().toUpperCase();
             const execVal = (execInput.value || "").trim();
             const compVal = (compInput.value || "").trim();
+            const brokerVal = (brokerInput ? brokerInput.value : "").trim().replace(/\s+/g, " ");
 
-            if (!idVal || !ppuVal || !execVal || !compVal) {
-                alert("Por favor completa todos los campos obligatorios incluyendo el Ejecutivo y la Compañía.");
+            if (!idVal || !ppuVal || !execVal || (!compVal && !brokerVal)) {
+                alert("Por favor completa N° Inspección, Patente, Ejecutivo y Compañía o Compañía / Corredor.");
                 return;
             }
 
-            let companyName = compVal;
-            let upperComp = compVal.toUpperCase();
-            if (upperComp.includes("HDI")) {
-                companyName = "HDI Seguros";
-            } else if (upperComp.includes("FALABELLA")) {
-                companyName = "Seguros Falabella";
-            } else {
-                companyName = "Otros Corredores";
+            const effectiveComp = compVal || brokerVal;
+            const upperComp = effectiveComp.toUpperCase();
+            let companyName = brokerVal || "Otros Corredores";
+            if (!brokerVal) {
+                if (upperComp.includes("HDI")) {
+                    companyName = "HDI Seguros";
+                } else if (upperComp.includes("FALABELLA")) {
+                    companyName = "Seguros Falabella";
+                }
+            }
+
+            if (brokerVal) {
+                let options = getCompanyOptions();
+                if (!options.some(v => v.toLocaleLowerCase("es") === brokerVal.toLocaleLowerCase("es"))) {
+                    options.push(brokerVal);
+                    saveCompanyOptions(options);
+                }
             }
 
             const newRecord = {
@@ -1565,7 +1578,7 @@
                 date: new Date().toLocaleDateString('es-CL'),
                 executive: execVal,
                 company: companyName,
-                aseguradora: compVal,
+                aseguradora: compVal || brokerVal,
                 status: "Aprobado",
                 validDoc: "Sí", companyOwnership: "Sí", docOwnership: "Sí", docOwnershipComment: "", brand: "Sí", model: "Sí", version: "Sí",
                 chassis: "Sí", color: "Sí", vehicleClass: "Liviano",
@@ -1587,10 +1600,12 @@
             ppuInput.value = "";
             execInput.value = "";
             compInput.value = "";
+            if (brokerInput) brokerInput.value = "";
             alert("¡Inspección agregada manualmente con éxito!");
         }
 
         function handleFilesUpload(event) {
+            if (!isAdmin) return;
             const files = event.target.files;
             if (!files || files.length === 0) return;
 
@@ -1641,7 +1656,10 @@
                         });
 
                         newlyParsed = newlyParsed.concat(mapped.filter(i => !EXCLUDED_EXECUTIVES.includes(normalizeStr(i.executive))));
-                    } catch (err) { console.error(err); }
+                    } catch (err) {
+                        console.error(err);
+                        alert(`Error al leer el archivo "${file.name}". Verifica que sea un Excel válido.`);
+                    }
 
                     loadedCount++;
                     if (loadedCount === files.length) {
@@ -1653,7 +1671,7 @@
                         document.getElementById('excelFileInput').value = "";
                     }
                 };
-                reader.readAsArrayBuffer ? reader.readAsArrayBuffer(file) : reader.readAsBinaryString(file);
+                reader.readAsArrayBuffer(file);
             });
         }
 
@@ -1674,6 +1692,7 @@
         }
 
         function confirmClearData() {
+            if (!isAdmin) return;
             if (masterData.length === 0) return alert("No hay datos cargados.");
             if (confirm("¿Deseas borrar toda la base de datos?")) {
                 masterData = []; filteredData = [];
@@ -1724,7 +1743,7 @@
             const sampleSelectVal = document.getElementById('samplePercentage').value;
             let samplePct = 100;
             if (sampleSelectVal === "CUSTOM") {
-                samplePct = parseFloat(document.getElementById('customSamplePctInput').value) || 100;
+                samplePct = Math.min(100, Math.max(1, parseFloat(document.getElementById('customSamplePctInput').value) || 100));
             } else {
                 samplePct = parseFloat(sampleSelectVal) || 100;
             }
@@ -1752,11 +1771,10 @@
                     let targetTotal = Math.max(1, Math.round(execRecords.length * (samplePct / 100)));
                     let targetFal = Math.round(targetTotal * 0.60);
                     let targetHdi = Math.round(targetTotal * 0.30);
-                    let targetOtr = targetTotal - (targetFal + targetHdi);
 
                     let sampledFal = falRecords.slice(0, Math.max(targetFal > 0 && falRecords.length > 0 ? 1 : 0, targetFal));
                     let sampledHdi = hdiRecords.slice(0, Math.max(targetHdi > 0 && hdiRecords.length > 0 ? 1 : 0, targetHdi));
-                    let sampledOtr = otrRecords.slice(0, Math.max(targetOtr > 0 && otrRecords.length > 0 ? 1 : 0, targetOtr));
+                    let sampledOtr = otrRecords.slice(0, Math.max(0, targetTotal - (sampledFal.length + sampledHdi.length)));
 
                     let combinedExecSample = [...sampledFal, ...sampledHdi, ...sampledOtr];
                     if (combinedExecSample.length < targetTotal) {
@@ -1767,8 +1785,10 @@
                     results = results.concat(combinedExecSample);
                 } else {
                     let compRecords = execRecords.filter(d => d.company === compFilter || d.aseguradora === compFilter);
-                    let targetComp = Math.max(1, Math.round(compRecords.length * (samplePct / 100)));
-                    results = results.concat(compRecords.slice(0, targetComp));
+                    if (compRecords.length > 0) {
+                        let targetComp = Math.max(1, Math.round(compRecords.length * (samplePct / 100)));
+                        results = results.concat(compRecords.slice(0, targetComp));
+                    }
                 }
             });
 
@@ -1785,7 +1805,7 @@
         function renderMetricsBar() {
             const bar = document.getElementById('metricsBarContainer');
             const sampleCount = filteredData.length;
-            const aprob = filteredData.filter(d => d.status.toLowerCase().includes("aprob")).length;
+            const aprob = filteredData.filter(d => normalizeStr(d.status).includes("aprob")).length;
             const approvalPct = sampleCount > 0 ? ((aprob / sampleCount) * 100).toFixed(1) + "%" : "0.0%";
             const totalInc = filteredData.filter(d => (d.omittedDamagesList && d.omittedDamagesList.length > 0) || d.omittedDamages === "No" || d.dashboardSensors === "Sí" || d.darkPhotos || d.superaKmAnio || d.kmMalIngresado || d.sinKmIngresado || (d.companyOwnership === "Sí" && d.docOwnership === "No")).length;
             const effect = sampleCount > 0 ? (((sampleCount - totalInc) / sampleCount) * 100).toFixed(1) + "%" : "100%";
@@ -1824,13 +1844,13 @@
         }
 
         function renderLiveCharts() {
-            const aprob = filteredData.filter(d => d.status.toLowerCase().includes("aprob")).length;
-            const rech = filteredData.filter(d => d.status.toLowerCase().includes("rechaz")).length;
-            const obs = filteredData.length - (aprob + rech);
+            const aprob = filteredData.filter(d => normalizeStr(d.status).includes("aprob")).length;
+            const rech = filteredData.filter(d => normalizeStr(d.status).includes("rechaz")).length;
+            const obs = Math.max(0, filteredData.length - (aprob + rech));
 
             const fal = filteredData.filter(d => d.company === "Seguros Falabella").length;
             const hdi = filteredData.filter(d => d.company === "HDI Seguros").length;
-            const otr = filteredData.length - (fal + hdi);
+            const otr = Math.max(0, filteredData.length - (fal + hdi));
 
             if (activeTab === 'global') {
                 destroyChart('timeline');
@@ -1878,19 +1898,16 @@
                 }
 
                 const checkedExecs = Array.from(document.querySelectorAll('.exec-checkbox:checked')).map(cb => cb.value);
-                let execCounts = checkedExecs.map(exec => {
-                    return filteredData.filter(d => normalizeStr(d.executive) === normalizeStr(exec)).length;
-                });
-                if (checkedExecs.length === 0) {
-                    checkedExecs.push("Sin selección");
-                    execCounts.push(0);
-                }
+                let execLabels = checkedExecs.length > 0 ? checkedExecs : ["Sin selección"];
+                let execCounts = checkedExecs.length > 0
+                    ? checkedExecs.map(exec => filteredData.filter(d => normalizeStr(d.executive) === normalizeStr(exec)).length)
+                    : [0];
 
                 const ctx2 = document.getElementById('chartTopEjecutivos');
                 if (ctx2) {
                     chartInstances['topEjec'] = new Chart(ctx2, {
                         type: 'bar',
-                        data: { labels: checkedExecs, datasets: [{ data: execCounts, backgroundColor: '#7c3aed' }] },
+                        data: { labels: execLabels, datasets: [{ data: execCounts, backgroundColor: '#7c3aed' }] },
                         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
                     });
                 }
@@ -1930,7 +1947,7 @@
                 if (ctx3) {
                     chartInstances['alertas'] = new Chart(ctx3, {
                         type: 'bar',
-                        data: { labels: ['Omitidos', 'Sensores', 'Oscuras'], datasets: [{ data: [filteredData.filter(d => d.omittedDamages === "No").length, 0, 0], backgroundColor: '#be123c' }] },
+                        data: { labels: ['Omitidos', 'Sensores', 'Oscuras'], datasets: [{ data: [filteredData.filter(d => d.omittedDamages === "No" || (d.omittedDamagesList && d.omittedDamagesList.length > 0)).length, filteredData.filter(d => d.dashboardSensors === "Sí").length, filteredData.filter(d => d.darkPhotos).length], backgroundColor: '#be123c' }] },
                         options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
                     });
                 }
@@ -1949,7 +1966,8 @@
 
             filteredData.forEach((item, index) => {
                 const tr = document.createElement('tr');
-                let stClass = item.status.toLowerCase().includes("rechaz") ? "badge-red" : (item.status.toLowerCase().includes("obs") ? "badge-yellow" : "badge-green");
+                const stNorm = normalizeStr(item.status);
+                let stClass = stNorm.includes("rechaz") ? "badge-red" : (stNorm.includes("obs") ? "badge-yellow" : "badge-green");
                 
                 const hasOmittedDamages = (item.omittedDamages === "No" || (item.omittedDamagesList && item.omittedDamagesList.length > 0));
                 let omitidoColHtml = hasOmittedDamages 
@@ -1969,7 +1987,7 @@
 
                 if (item.companyOwnership === "Sí" && item.docOwnership === "No") {
                     hallazgosHtmlParts.push(`<span style="color:#be123c; font-weight:bold;">El documento no acredita dominio</span>`);
-                    if (item.docOwnershipComment) hallazgosHtmlParts.push(`<span style="color:#64748b;">("${item.docOwnershipComment}")</span>`);
+                    if (item.docOwnershipComment) hallazgosHtmlParts.push(`<span style="color:#64748b;">("${escapeCompanyHtml(item.docOwnershipComment)}")</span>`);
                 }
 
                 if (item.superaKmAnio) hallazgosHtmlParts.push(`<span style="color: #4a0404; font-weight: 800;">Rechazo automático</span>`);
@@ -1992,19 +2010,19 @@
 
                 tr.innerHTML = `
                     <td style="text-align:center;"><button onclick="openReviewModal(${index})" class="btn-sec" style="padding:2px 6px; font-size:10px;">${isAdmin ? 'Revisar' : 'Ver'}</button></td>
-                    <td style="font-weight:bold; color:#2563eb; text-align:center;">${item.id}</td>
-                    <td style="font-weight:bold; color:#0f172a; text-align:center;">${item.ppu}</td>
-                    <td style="text-align:center;">${item.executive}</td>
-                    <td style="text-align:center;">${item.company}</td>
+                    <td style="font-weight:bold; color:#2563eb; text-align:center;">${escapeCompanyHtml(item.id)}</td>
+                    <td style="font-weight:bold; color:#0f172a; text-align:center;">${escapeCompanyHtml(item.ppu)}</td>
+                    <td style="text-align:center;">${escapeCompanyHtml(item.executive)}</td>
+                    <td style="text-align:center;">${escapeCompanyHtml(item.company)}</td>
                     <td style="text-align:center;">
                         <input type="text" aria-label="Compañía editable" value="${escapeCompanyHtml(item.aseguradora || '')}" onchange="updateRecordCompany(${index}, this.value)" placeholder="Ingrese compañía..." ${disabledAttr} style="min-width:170px; max-width:220px; padding:4px 5px; border:1px solid #cbd5e1; border-radius:5px; font-size:10px; background:#fff; margin:0 auto; display:block;">
                     </td>
-                    <td style="text-align:center;"><span class="badge ${stClass}">${item.status}</span></td>
+                    <td style="text-align:center;"><span class="badge ${stClass}">${escapeCompanyHtml(item.status)}</span></td>
                     <td style="text-align:center;">${omitidoColHtml}</td>
                     <td style="font-weight:bold; text-align:center; color:${sensorText === 'SÍ' ? '#7e22ce' : '#059669'};">${sensorText}</td>
                     <td style="font-size:11px; text-align:center;">${hallazgosDisplay}</td>
                     <td style="font-weight:bold; text-align:center; color:${auditPercentColor};">${auditPercent}</td>
-                    <td style="color:#64748b; text-align:center;">${item.notes || 'Sin observaciones'}</td>
+                    <td style="color:#64748b; text-align:center;">${escapeCompanyHtml(item.notes || 'Sin observaciones')}</td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -2149,7 +2167,7 @@
             
             let maxPermitido = antiguedad * limiteAnual;
             let maxText = maxPermitido > 1000000 ? "Sin límite (S/L km/año)" : maxPermitido.toLocaleString('es-CL') + " km";
-            box.innerHTML = `Antigüedad del vehículo: ${antiguedad} año(s) · Límite máximo permitido (${currentInspectionCompany}): ${maxText}`;
+            box.innerHTML = `Antigüedad del vehículo: ${antiguedad} año(s) · Límite máximo permitido (${escapeCompanyHtml(currentInspectionCompany)}): ${maxText}`;
             
             if (currentKm > 0 && maxPermitido < 1000000) {
                 if (currentKm > maxPermitido) {
@@ -2198,22 +2216,22 @@
                     <div>
                         <label style="font-weight:bold; color:#475569;">Pieza</label>
                         <select class="dmg-part-sel" onchange="handlePartTypeChange('${rowId}')" ${isAdmin ? '' : 'disabled'} style="width:100%; padding:6px; border:1px solid #cbd5e1; border-radius:6px; margin-bottom:4px;">
-                            ${PARTS_OPTIONS.map(p=>`<option value="${p}" ${p===partVal?'selected':''}>${p}</option>`).join('')}
+                            ${PARTS_OPTIONS.map(p=>`<option value="${escapeCompanyHtml(p)}" ${p===partVal?'selected':''}>${escapeCompanyHtml(p)}</option>`).join('')}
                             <option value="OTRO_PART_CUSTOM" ${selectPartVal==='OTRO_PART_CUSTOM'||isCustomPart?'selected':''}>➕ Otra pieza (Escribir nueva...)</option>
                         </select>
                         <div style="display: ${selectPartVal==='OTRO_PART_CUSTOM'||isCustomPart ? 'flex' : 'none'}; gap:4px;" class="dmg-custom-container">
-                            <input type="text" class="dmg-custom-part-input" placeholder="Escribe la pieza nueva..." value="${isCustomPart||selectPartVal==='OTRO_PART_CUSTOM'?partVal:''}" style="width:100%; padding:6px; border:1px solid #2563eb; border-radius:6px; font-size:11px; background:#eff6ff;">
+                            <input type="text" class="dmg-custom-part-input" placeholder="Escribe la pieza nueva..." value="${escapeCompanyHtml(isCustomPart||selectPartVal==='OTRO_PART_CUSTOM'?partVal:'')}" style="width:100%; padding:6px; border:1px solid #2563eb; border-radius:6px; font-size:11px; background:#eff6ff;">
                             <button type="button" onclick="addNewPartToList('${rowId}')" class="btn-green" style="padding:6px 10px; font-size:10px; white-space:nowrap;" title="Agregar a la lista permanente">➕ Agregar</button>
                         </div>
                     </div>
                     <div>
                         <label style="font-weight:bold; color:#475569;">Tipo</label>
                         <select class="dmg-type-sel" onchange="handleDamageTypeChange('${rowId}')" ${isAdmin ? '' : 'disabled'} style="width:100%; padding:6px; border:1px solid #cbd5e1; border-radius:6px; margin-bottom:4px;">
-                            ${DAMAGES_OPTIONS.map(d=>`<option value="${d}" ${d===damageVal?'selected':''}>${d}</option>`).join('')}
+                            ${DAMAGES_OPTIONS.map(d=>`<option value="${escapeCompanyHtml(d)}" ${d===damageVal?'selected':''}>${escapeCompanyHtml(d)}</option>`).join('')}
                             <option value="OTRO_DAMAGE_CUSTOM" ${selectDamageVal==='OTRO_DAMAGE_CUSTOM'||isCustomDamage?'selected':''}>➕ Otro (Escribir nuevo...)</option>
                         </select>
                         <div style="display: ${selectDamageVal==='OTRO_DAMAGE_CUSTOM'||isCustomDamage ? 'flex' : 'none'}; gap:4px;" class="dmg-custom-damage-container">
-                            <input type="text" class="dmg-custom-damage-input" placeholder="Escribe el daño nuevo..." value="${isCustomDamage||selectDamageVal==='OTRO_DAMAGE_CUSTOM'?damageVal:''}" style="width:100%; padding:6px; border:1px solid #2563eb; border-radius:6px; font-size:11px; background:#eff6ff;">
+                            <input type="text" class="dmg-custom-damage-input" placeholder="Escribe el daño nuevo..." value="${escapeCompanyHtml(isCustomDamage||selectDamageVal==='OTRO_DAMAGE_CUSTOM'?damageVal:'')}" style="width:100%; padding:6px; border:1px solid #2563eb; border-radius:6px; font-size:11px; background:#eff6ff;">
                             <button type="button" onclick="addNewDamageToList('${rowId}')" class="btn-green" style="padding:6px 10px; font-size:10px; white-space:nowrap;" title="Agregar a la lista permanente">➕ Agregar</button>
                         </div>
                     </div>
@@ -2246,6 +2264,7 @@
         }
 
         function addNewPartToList(rowId) {
+            if (!isAdmin) return;
             const row = document.getElementById(rowId);
             const input = row.querySelector('.dmg-custom-part-input');
             const val = input.value.trim();
@@ -2263,7 +2282,7 @@
             }
             document.querySelectorAll('.dmg-part-sel').forEach(sel => {
                 let currentVal = sel.value;
-                sel.innerHTML = PARTS_OPTIONS.map(p=>`<option value="${p}">${p}</option>`).join('') + `<option value="OTRO_PART_CUSTOM">➕ Otra pieza (Escribir nueva...)</option>`;
+                sel.innerHTML = PARTS_OPTIONS.map(p=>`<option value="${escapeCompanyHtml(p)}">${escapeCompanyHtml(p)}</option>`).join('') + `<option value="OTRO_PART_CUSTOM">➕ Otra pieza (Escribir nueva...)</option>`;
                 sel.value = currentVal === "OTRO_PART_CUSTOM" ? val : currentVal;
             });
             row.querySelector('.dmg-custom-container').style.display = 'none';
@@ -2286,6 +2305,7 @@
         }
 
         function addNewDamageToList(rowId) {
+            if (!isAdmin) return;
             const row = document.getElementById(rowId);
             const input = row.querySelector('.dmg-custom-damage-input');
             const val = input.value.trim();
@@ -2303,7 +2323,7 @@
             }
             document.querySelectorAll('.dmg-type-sel').forEach(sel => {
                 let currentVal = sel.value;
-                sel.innerHTML = DAMAGES_OPTIONS.map(d=>`<option value="${d}">${d}</option>`).join('') + `<option value="OTRO_DAMAGE_CUSTOM">➕ Otro (Escribir nuevo...)</option>`;
+                sel.innerHTML = DAMAGES_OPTIONS.map(d=>`<option value="${escapeCompanyHtml(d)}">${escapeCompanyHtml(d)}</option>`).join('') + `<option value="OTRO_DAMAGE_CUSTOM">➕ Otro (Escribir nuevo...)</option>`;
                 sel.value = currentVal === "OTRO_DAMAGE_CUSTOM" ? val : currentVal;
             });
             row.querySelector('.dmg-custom-damage-container').style.display = 'none';
@@ -2321,6 +2341,7 @@
         function openReviewModal(idx) {
             currentModalIndex = idx;
             const item = filteredData[idx];
+            if (!item) return;
             currentInspectionCompany = item.aseguradora || item.company || "Seguros Falabella";
             
             document.getElementById('modalInspectionId').textContent = `Evaluación de inspección N° ${item.id}`;
@@ -2391,12 +2412,7 @@
 
             toggleDamagesSection();
             toggleSensorsSection();
-
-            if (!isAdmin) {
-                document.querySelectorAll('#reviewModal input, #reviewModal select, #reviewModal textarea').forEach(el => el.disabled = true);
-                const saveEvalBtn = document.querySelector('#reviewModal button[onclick="saveModalChanges()"]');
-                if (saveEvalBtn) saveEvalBtn.style.display = 'none';
-            }
+            applyUserPermissions();
 
             document.getElementById('reviewModal').classList.remove('hidden');
         }
@@ -2406,6 +2422,7 @@
         function saveModalChanges() {
             if (!isAdmin) return;
             const item = filteredData[currentModalIndex];
+            if (!item) return;
             item.validDoc = document.getElementById('modalValidDocSelect').value;
             item.companyOwnership = document.getElementById('modalCompanyOwnership').value;
             if (item.companyOwnership === "Sí") {
@@ -2604,11 +2621,23 @@
 
         function loadLocalStorageData() {
             const saved = localStorage.getItem("audit_master_data");
-            if (saved) { masterData = JSON.parse(saved); updateExecutiveListFromMasterData(); updateFilterCompanySelect(); applyFilters(); }
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        masterData = parsed;
+                        updateExecutiveListFromMasterData();
+                        updateFilterCompanySelect();
+                        applyFilters();
+                    }
+                } catch (e) {
+                    console.error("Error cargando datos locales:", e);
+                }
+            }
         }
 
         function downloadCodeHTML() {
-            const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" });
+            const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url; a.download = "index.html";
@@ -2650,26 +2679,59 @@
         }
 
         function fallbackDownloadJSON() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(masterData));
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(masterData, null, 2));
             const dlAnchor = document.createElement('a');
             dlAnchor.setAttribute("href", dataStr);
             dlAnchor.setAttribute("download", `respaldo_auditoria_${new Date().toISOString().slice(0,10)}.json`);
             document.body.appendChild(dlAnchor); dlAnchor.click(); dlAnchor.remove();
         }
 
-        function createDesktopShortcutScript() { alert("Asistente de acceso directo descargado."); }
+        function createDesktopShortcutScript() {
+            const batContent = [
+                "@echo off",
+                "set \"TARGET_URL=https://franciscojhn.github.io/Auditoria-Interna/\"",
+                "set \"SHORTCUT_PATH=%USERPROFILE%\\Desktop\\Auditorias Internas FH 2026-27.url\"",
+                "echo [InternetShortcut] > \"%SHORTCUT_PATH%\"",
+                "echo URL=%TARGET_URL% >> \"%SHORTCUT_PATH%\"",
+                "echo Acceso directo creado en el escritorio.",
+                "pause"
+            ].join("\r\n");
+
+            const blob = new Blob([batContent], { type: "application/bat;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Crear_Acceso_Directo_Auditoria.bat";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            alert("Script 'Crear_Acceso_Directo_Auditoria.bat' descargado. Ejecútalo en Windows para crear el acceso directo en el escritorio.");
+        }
+
         function importDataJSON(e) {
             if (!isAdmin) return;
             const file = e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function(evt) {
-                masterData = JSON.parse(evt.target.result);
-                updateExecutiveListFromMasterData();
-                updateFilterCompanySelect();
-                saveLocalStorageData();
-                applyFilters();
-                alert("¡Importado con éxito!");
+                try {
+                    const parsed = JSON.parse(evt.target.result);
+                    if (!Array.isArray(parsed)) {
+                        alert("El archivo JSON no contiene un listado válido de inspecciones.");
+                        return;
+                    }
+                    masterData = parsed;
+                    updateExecutiveListFromMasterData();
+                    updateFilterCompanySelect();
+                    saveLocalStorageData();
+                    applyFilters();
+                    alert("¡Importado con éxito!");
+                } catch (err) {
+                    alert("Error al leer el archivo JSON.");
+                } finally {
+                    e.target.value = "";
+                }
             };
             reader.readAsText(file);
         }
@@ -2690,7 +2752,7 @@
 
                     tbody.innerHTML += `
                         <tr>
-                            <td style="padding:6px; border:1px solid #cbd5e1; font-weight:bold;">${e}</td>
+                            <td style="padding:6px; border:1px solid #cbd5e1; font-weight:bold;">${escapeCompanyHtml(e)}</td>
                             <td style="padding:6px; border:1px solid #cbd5e1; text-align:center;">${items.length}</td>
                             <td style="padding:6px; border:1px solid #cbd5e1; text-align:center;">${falCount}</td>
                             <td style="padding:6px; border:1px solid #cbd5e1; text-align:center;">${hdiCount}</td>
@@ -2721,14 +2783,14 @@
                     let dmgCount = item.omittedDamagesList ? item.omittedDamagesList.length : 0;
                     
                     if (dmgCount > 0) {
-                        let listDetails = item.omittedDamagesList.map(x => `${x.part} (${x.damage} - ${x.magnitude})`).join(", ");
+                        let listDetails = item.omittedDamagesList.map(x => `${escapeCompanyHtml(x.part)} (${escapeCompanyHtml(x.damage)} - ${escapeCompanyHtml(x.magnitude)})`).join(", ");
                         devList.push(`<b>${dmgCount} daño${dmgCount > 1 ? 's' : ''} no informado${dmgCount > 1 ? 's' : ''}:</b> ${listDetails}`);
                     } else if (item.omittedDamages === "No") {
                         devList.push(`<b>1 daño no informado</b>`);
                     }
 
                     if (item.companyOwnership === "Sí" && item.docOwnership === "No") {
-                        devList.push(`<span style="color:#be123c; font-weight:bold;">El documento no acredita dominio</span>${item.docOwnershipComment ? ' <span style="color:#64748b;">("' + item.docOwnershipComment + '")</span>' : ''}`);
+                        devList.push(`<span style="color:#be123c; font-weight:bold;">El documento no acredita dominio</span>${item.docOwnershipComment ? ' <span style="color:#64748b;">("' + escapeCompanyHtml(item.docOwnershipComment) + '")</span>' : ''}`);
                     }
 
                     if (item.superaKmAnio) devList.push(`<span style="color:#4a0404; font-weight:bold;">Rechazo automático (Supera límite de km por año)</span>`);
@@ -2748,7 +2810,7 @@
                     if (item.validDoc === "No") devList.push(`Documento no válido`);
 
                     errHtml += `<li style="margin-bottom:6px;">
-                        <b>N° ${item.id} (${item.ppu}) - ${item.executive}:</b> ${devList.join(" | ")}
+                        <b>N° ${escapeCompanyHtml(item.id)} (${escapeCompanyHtml(item.ppu)}) - ${escapeCompanyHtml(item.executive)}:</b> ${devList.join(" | ")}
                     </li>`;
                 });
                 errHtml += `</ul>`;
@@ -2782,7 +2844,7 @@
             setTimeout(() => {
                 destroyChart('repStatus');
                 destroyChart('repComp');
-                const aprob = filteredData.filter(d => d.status.toLowerCase().includes("aprob")).length;
+                const aprob = filteredData.filter(d => normalizeStr(d.status).includes("aprob")).length;
                 const rech = filteredData.length - aprob;
 
                 chartInstances['repStatus'] = new Chart(document.getElementById('reportChartStatus'), {
@@ -2793,7 +2855,7 @@
 
                 chartInstances['repComp'] = new Chart(document.getElementById('reportChartCompany'), {
                     type: 'bar',
-                    data: { labels: ['Falabella', 'HDI', 'Otros'], datasets: [{ data: [filteredData.filter(d => d.company === "Seguros Falabella").length, filteredData.filter(d => d.company === "HDI Seguros").length, 0], backgroundColor: '#2563eb' }] },
+                    data: { labels: ['Falabella', 'HDI', 'Otros'], datasets: [{ data: [filteredData.filter(d => d.company === "Seguros Falabella").length, filteredData.filter(d => d.company === "HDI Seguros").length, filteredData.filter(d => d.company !== "Seguros Falabella" && d.company !== "HDI Seguros").length], backgroundColor: '#2563eb' }] },
                     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
                 });
             }, 100);
