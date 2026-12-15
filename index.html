@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = '''<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -13,12 +13,13 @@
         import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
         const firebaseConfig = {
-            apiKey: "AIzaSyCZ9ruRWZAyRk20UQS18N604xpbwMuL5I0",
-            authDomain: "auditoria-interna-96883.firebaseapp.com",
-            projectId: "auditoria-interna-96883",
-            storageBucket: "auditoria-interna-96883.firebasestorage.app",
-            messagingSenderId: "12197880625",
-            appId: "1:12197880625:web:75dc00b1e230f3ccd04610"
+            apiKey: "AIzaSyB1v6-KCGwyjh9Ze64oqKc0Npt6STyn3jo",
+            authDomain: "rac-auditoria-interna.firebaseapp.com",
+            databaseURL: "https://rac-auditoria-interna-default-rtdb.firebaseio.com",
+            projectId: "rac-auditoria-interna",
+            storageBucket: "rac-auditoria-interna.firebasestorage.app",
+            messagingSenderId: "1027069708284",
+            appId: "1:1027069708284:web:c530d8d21d01f973c99479"
         };
 
         const app = initializeApp(firebaseConfig);
@@ -32,6 +33,11 @@
         onSnapshot(estadoRef, (snap) => {
             if (snap.exists() && typeof window.aplicarDatosDesdeNube === "function") {
                 window.aplicarDatosDesdeNube(snap.data());
+            } else if (!snap.exists()) {
+                window.cloudInitialChecked = true;
+                if (typeof window.inicializarSiVacio === "function") {
+                    window.inicializarSiVacio();
+                }
             }
         }, (err) => {
             console.error("Error escuchando cambios en Firestore:", err);
@@ -490,7 +496,7 @@
 <body>
 
     <!-- PANTALLA DE LOGIN -->
-    <div id="loginScreen" class="login-screen">
+    <div id="loginScreen" class="login-screen hidden">
         <div class="login-card">
             <h2>Auditoría Interna</h2>
             <p>Ing. Francisco Hernandez</p>
@@ -514,7 +520,7 @@
     </div>
 
     <!-- CONTENIDO PRINCIPAL -->
-    <div id="appContent" class="hidden">
+    <div id="appContent">
         <header>
             <div class="header-title">
                 <h1>Reporte de Auditoría Interna</h1>
@@ -522,7 +528,7 @@
             </div>
             <div class="header-actions">
                 <button onclick="refreshData()" class="btn-amber" title="Actualizar datos para ver los cambios ingresados por el administrador">🔄 Actualizar</button>
-                <button onclick="saveToAuditoriaInternaFolder()" class="btn-green" data-admin-only="true" title="Guardar cambios directamente en el archivo seleccionado">💾 Guardar Cambios</button>
+                <button onclick="saveToAuditoriaInternaFolder()" class="btn-green" data-admin-only="true" title="Guardar cambios directamente en la nube y respaldo local">💾 Guardar Cambios</button>
                 <button onclick="createDesktopShortcutScript()" class="btn-sec" title="Descargar script para crear acceso directo en el escritorio">🖥️ Crear Acceso Directo</button>
                 <button onclick="document.getElementById('importJsonFile').click()" class="btn-sec" data-admin-only="true" title="Cargar respaldo guardado">Importar Datos</button>
                 <input type="file" id="importJsonFile" accept=".json" style="display:none" onchange="importDataJSON(event)">
@@ -544,7 +550,7 @@
                         <input type="file" id="excelFileInput" accept=".xlsx, .xls" multiple onchange="handleFilesUpload(event)" style="padding:4px; font-size:11px;">
                     </label>
                     <div class="upload-info">
-                        <span id="loadedFilesCount">6 registros cargados</span>
+                        <span id="loadedFilesCount">0 registros cargados</span>
                         <button onclick="confirmClearData()" class="btn-danger" data-admin-only="true" style="padding: 3px 6px; font-size: 10px;">Borrar Todo</button>
                     </div>
 
@@ -556,7 +562,9 @@
                             <input type="text" id="manualPpu" placeholder="Patente (PPU)" style="padding:4px; font-size:10px; border:1px solid #cbd5e1; border-radius:4px;">
                         </div>
                         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4px; margin-bottom:4px;">
-                            <select id="manualExec" style="width:100%; box-sizing:border-box; padding:4px; font-size:10px; border:1px solid #cbd5e1; border-radius:4px; background:#fff;"></select>
+                            <select id="manualExec" style="width:100%; box-sizing:border-box; padding:4px; font-size:10px; border:1px solid #cbd5e1; border-radius:4px; background:#fff;">
+                                <option value="">Seleccionar ejecutivo...</option>
+                            </select>
                             <input type="text" id="manualCompany" placeholder="Compañía..." style="width:100%; box-sizing:border-box; padding:4px; font-size:10px; border:1px solid #cbd5e1; border-radius:4px; background:#fff;">
                         </div>
                         <div style="margin-bottom:4px;">
@@ -1080,7 +1088,7 @@
             </div>
             <div id="emailReportHTMLContent" style="padding:16px; background:#fff; border:1px solid #cbd5e1; border-radius:8px;">
                 <h2 style="color:#1e293b; font-size:16px; margin-bottom:4px; border-bottom:2px solid #2563eb; padding-bottom:6px;">REPORTE MUESTRAL Y PLAN DE ACCIÓN DE AUDITORÍA VEHICULAR</h2>
-                <p style="color:#64748b; font-size:11px; margin-bottom:14px;" id="reportFilterHeader">Muestreo por Producción Individual: 5 auditorías en total.</p>
+                <p style="color:#64748b; font-size:11px; margin-bottom:14px;" id="reportFilterHeader">Muestreo por Producción Individual: 0 auditorías en total.</p>
                 
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:16px; background:#f8fafc; padding:12px; border:1px solid #e2e8f0; border-radius:8px;">
                     <div style="text-align:center;">
@@ -1172,7 +1180,7 @@
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 const swCode = `
-                    const CACHE_NAME = 'auditoria-offline-v47';
+                    const CACHE_NAME = 'auditoria-offline-v48';
                     const urlsToCache = [location.href];
                     self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))); });
                     self.addEventListener('fetch', e => { e.respondWith(caches.match(e.request).then(response => response || fetch(e.request))); });
@@ -1361,21 +1369,26 @@
             "Amaro Salinas", "ANDRES MARZAN", "Arturo Vargas", "Bastian Gutierrez"
         ].map(e => normalizeStr(e));
 
-        document.addEventListener("DOMContentLoaded", () => {
-            renderExecutiveCheckboxes();
-            loadLocalStorageData();
-            updateFilterCompanySelect();
-            if (masterData.length === 0) {
+        window.inicializarSiVacio = function() {
+            if (masterData.length === 0 && !localStorage.getItem("audit_master_data")) {
                 masterData = [
-                    { id: "2473710", ppu: "LPRV46", date: "25/09/2026", executive: "Bryan Elcorrobarrutia", company: "Seguros Falabella", aseguradora: "Cardif", status: "Aprobado", validDoc: "Sí", companyOwnership: "Sí", docOwnership: "Sí", docOwnershipComment: "", brand: "Sí", model: "Sí", version: "Sí", chassis: "Sí", color: "Sí", vehicleClass: "Liviano", vehicleUse: "Sí", km: "Sí", year: "Sí", kmYear: "Sí", superaKmAnio: false, kmMalIngresado: false, sinKmIngresado: false, omittedDamages: "No", dashboardSensors: "No", omittedDamagesList: [{part: "Parachoques trasero", damage: "Rayon", magnitude: "Leve"}], checkEngine: false, sensorAbs: false, sensorAirbag: false, darkPhotos: false, dirtyVehicle: false, notes: "folio \"0\"", auditFinalized: false },
+                    { id: "2473710", ppu: "LPRV46", date: "25/09/2026", executive: "Bryan Elcorrobarrutia", company: "Seguros Falabella", aseguradora: "Cardif", status: "Aprobado", validDoc: "Sí", companyOwnership: "Sí", docOwnership: "Sí", docOwnershipComment: "", brand: "Sí", model: "Sí", version: "Sí", chassis: "Sí", color: "Sí", vehicleClass: "Liviano", vehicleUse: "Sí", km: "Sí", year: "Sí", kmYear: "Sí", superaKmAnio: false, kmMalIngresado: false, sinKmIngresado: false, omittedDamages: "No", dashboardSensors: "No", omittedDamagesList: [{part: "Parachoques trasero", damage: "Rayon", magnitude: "Leve"}], checkEngine: false, sensorAbs: false, sensorAirbag: false, darkPhotos: false, dirtyVehicle: false, notes: "folio \\"0\\"", auditFinalized: false },
                     { id: "2471001", ppu: "PGKF77", date: "25/09/2026", executive: "Bryan Elcorrobarrutia", company: "HDI Seguros", aseguradora: "HDI", status: "Aprobado", validDoc: "Sí", companyOwnership: "Sí", docOwnership: "Sí", docOwnershipComment: "", brand: "Sí", model: "Sí", version: "Sí", chassis: "Sí", color: "Sí", vehicleClass: "Liviano", vehicleUse: "Sí", km: "Sí", year: "Sí", kmYear: "Sí", superaKmAnio: false, kmMalIngresado: false, sinKmIngresado: false, omittedDamages: "Sí", dashboardSensors: "No", omittedDamagesList: [], checkEngine: false, sensorAbs: false, sensorAirbag: false, darkPhotos: false, dirtyVehicle: false, notes: "vehículo sucio", auditFinalized: false },
                     { id: "2473494", ppu: "HHHV66", date: "25/09/2026", executive: "Bryan Elcorrobarrutia", company: "HDI Seguros", aseguradora: "HDI", status: "Aprobado", validDoc: "Sí", companyOwnership: "Sí", docOwnership: "Sí", docOwnershipComment: "", brand: "Sí", model: "Sí", version: "Sí", chassis: "Sí", color: "Sí", vehicleClass: "Liviano", vehicleUse: "Sí", km: "Sí", year: "Sí", kmYear: "Sí", superaKmAnio: false, kmMalIngresado: false, sinKmIngresado: false, omittedDamages: "Sí", dashboardSensors: "No", omittedDamagesList: [], checkEngine: false, sensorAbs: false, sensorAirbag: false, darkPhotos: false, dirtyVehicle: false, notes: "foto lateral derecho borrosa", auditFinalized: false },
                     { id: "2472652", ppu: "TZFF69", date: "25/09/2026", executive: "Bryan Elcorrobarrutia", company: "Otros Corredores", aseguradora: "FID", status: "Aprobado", validDoc: "Sí", companyOwnership: "Sí", docOwnership: "Sí", docOwnershipComment: "", brand: "Sí", model: "Sí", version: "Sí", chassis: "Sí", color: "Sí", vehicleClass: "Liviano", vehicleUse: "Sí", km: "Sí", year: "Sí", kmYear: "Sí", superaKmAnio: false, kmMalIngresado: false, sinKmIngresado: false, omittedDamages: "Sí", dashboardSensors: "No", omittedDamagesList: [], checkEngine: false, sensorAbs: false, sensorAirbag: false, darkPhotos: false, dirtyVehicle: false, notes: "Sin observaciones", auditFinalized: false },
                     { id: "2473088", ppu: "GYTR51", date: "25/09/2026", executive: "Bryan Elcorrobarrutia", company: "Otros Corredores", aseguradora: "Cardif", status: "Aprobado", validDoc: "Sí", companyOwnership: "Sí", docOwnership: "Sí", docOwnershipComment: "", brand: "Sí", model: "Sí", version: "Sí", chassis: "Sí", color: "Sí", vehicleClass: "Liviano", vehicleUse: "Sí", km: "Sí", year: "Sí", kmYear: "Sí", superaKmAnio: false, kmMalIngresado: false, sinKmIngresado: false, omittedDamages: "Sí", dashboardSensors: "No", omittedDamagesList: [], checkEngine: false, sensorAbs: false, sensorAirbag: false, darkPhotos: false, dirtyVehicle: false, notes: "Sin observaciones", auditFinalized: false }
                 ];
                 saveLocalStorageData();
+                updateFilterCompanySelect();
                 applyFilters();
             }
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderExecutiveCheckboxes();
+            loadLocalStorageData();
+            updateFilterCompanySelect();
+            applyFilters();
         });
 
         function switchTab(tabName) {
@@ -1435,7 +1448,7 @@
         function addNewExecutiveManually() {
             if (!isAdmin) return;
             const input = document.getElementById('newExecutiveInput');
-            const name = (input.value || "").trim().replace(/\s+/g, " ");
+            const name = (input.value || "").trim().replace(/\\s+/g, " ");
             if (!name) { alert("Ingresa el nombre del ejecutivo."); input.focus(); return; }
             
             if (EXECUTIVE_LIST.some(e => normalizeStr(e) === normalizeStr(name))) {
@@ -1546,7 +1559,7 @@
             const ppuVal = (ppuInput.value || "").trim().toUpperCase();
             const execVal = (execInput.value || "").trim();
             const compVal = (compInput.value || "").trim();
-            const brokerVal = (brokerInput ? brokerInput.value : "").trim().replace(/\s+/g, " ");
+            const brokerVal = (brokerInput ? brokerInput.value : "").trim().replace(/\\s+/g, " ");
 
             if (!idVal || !ppuVal || !execVal || (!compVal && !brokerVal)) {
                 alert("Por favor completa N° Inspección, Patente, Ejecutivo y Compañía o Compañía / Corredor.");
@@ -1696,7 +1709,7 @@
             if (masterData.length === 0) return alert("No hay datos cargados.");
             if (confirm("¿Deseas borrar toda la base de datos?")) {
                 masterData = []; filteredData = [];
-                localStorage.removeItem("audit_master_data");
+                localStorage.setItem("audit_master_data", JSON.stringify([]));
                 localStorage.removeItem("audit_company_options");
                 updateFilterCompanySelect();
                 applyFilters();
@@ -1719,8 +1732,8 @@
             }
 
             if (filteredData.length > 1) {
-                let listPreview = filteredData.slice(0, 5).map(i => `N°: ${i.id} | PPU: ${i.ppu} | Ejecutivo: ${i.executive}`).join("\n");
-                let confirmMulti = confirm(`La búsqueda coincide con ${filteredData.length} registros:\n\n${listPreview}\n\n¿Deseas eliminar TODOS los registros coincidentes con este filtro?`);
+                let listPreview = filteredData.slice(0, 5).map(i => `N°: ${i.id} | PPU: ${i.ppu} | Ejecutivo: ${i.executive}`).join("\\n");
+                let confirmMulti = confirm(`La búsqueda coincide con ${filteredData.length} registros:\\n\\n${listPreview}\\n\\n¿Deseas eliminar TODOS los registros coincidentes con este filtro?`);
                 if (!confirmMulti) return;
 
                 let idsToRemove = new Set(filteredData.map(i => i.id));
@@ -2552,7 +2565,7 @@
             if (!isAdmin) return;
             const item = filteredData[filteredIndex];
             if (!item) return;
-            const compVal = (value || "").trim().replace(/\s+/g, " ");
+            const compVal = (value || "").trim().replace(/\\s+/g, " ");
             item.aseguradora = compVal;
             
             let options = getCompanyOptions();
@@ -2576,7 +2589,10 @@
 
         async function syncToFirestore() {
             if (isSyncingFromCloud) return;
-            if (!window.db || !window.dbConsts) return;
+            if (!window.db || !window.dbConsts) {
+                alert("Error: La conexión con Firebase aún no está lista.");
+                return;
+            }
 
             const { doc, setDoc } = window.dbConsts;
             try {
@@ -2588,6 +2604,7 @@
                 });
             } catch (err) {
                 console.error("Error guardando en Firestore:", err);
+                alert("No se pudo guardar en la nube: " + err.message);
             }
         }
 
@@ -2637,7 +2654,7 @@
         }
 
         function downloadCodeHTML() {
-            const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+            const blob = new Blob(["<!DOCTYPE html>\\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url; a.download = "index.html";
@@ -2689,13 +2706,13 @@
         function createDesktopShortcutScript() {
             const batContent = [
                 "@echo off",
-                "set \"TARGET_URL=https://franciscojhn.github.io/Auditoria-Interna/\"",
-                "set \"SHORTCUT_PATH=%USERPROFILE%\\Desktop\\Auditorias Internas FH 2026-27.url\"",
-                "echo [InternetShortcut] > \"%SHORTCUT_PATH%\"",
-                "echo URL=%TARGET_URL% >> \"%SHORTCUT_PATH%\"",
+                "set \\"TARGET_URL=https://franciscojhn.github.io/Auditoria-Interna/\\"",
+                "set \\"SHORTCUT_PATH=%USERPROFILE%\\\\Desktop\\\\Auditorias Internas FH 2026-27.url\\"",
+                "echo [InternetShortcut] > \\"%SHORTCUT_PATH%\\"",
+                "echo URL=%TARGET_URL% >> \\"%SHORTCUT_PATH%\\"",
                 "echo Acceso directo creado en el escritorio.",
                 "pause"
-            ].join("\r\n");
+            ].join("\\r\\n");
 
             const blob = new Blob([batContent], { type: "application/bat;charset=utf-8" });
             const url = URL.createObjectURL(blob);
@@ -2873,4 +2890,9 @@
         }
     </script>
 </body>
-</html>
+</html>'''
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("index.html generado correctamente")
