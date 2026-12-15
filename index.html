@@ -13,14 +13,14 @@
         import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
         const firebaseConfig = {
-        apiKey: "AIzaSyB1v6-KCGwyjh9Ze64oqKc0Npt6STyn3jo",
-        authDomain: "rac-auditoria-interna.firebaseapp.com",
-        databaseURL: "https://rac-auditoria-interna-default-rtdb.firebaseio.com",
-        projectId: "rac-auditoria-interna",
-        storageBucket: "rac-auditoria-interna.firebasestorage.app",
-        messagingSenderId: "1027069708284",
-        appId: "1:1027069708284:web:c530d8d21d01f973c99479"
-    };
+            apiKey: "AIzaSyB1v6-KCGwyjh9Ze64oqKc0Npt6STyn3jo",
+            authDomain: "rac-auditoria-interna.firebaseapp.com",
+            databaseURL: "https://rac-auditoria-interna-default-rtdb.firebaseio.com",
+            projectId: "rac-auditoria-interna",
+            storageBucket: "rac-auditoria-interna.firebasestorage.app",
+            messagingSenderId: "1027069708284",
+            appId: "1:1027069708284:web:c530d8d21d01f973c99479"
+        };
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
@@ -28,11 +28,15 @@
         window.db = db;
         window.dbConsts = { doc, setDoc, getDoc, onSnapshot };
         window.firebaseReady = true;
+        window.pendingCloudData = null;
 
         const estadoRef = doc(db, "auditoria_interna", "estado_actual");
         onSnapshot(estadoRef, (snap) => {
-            if (snap.exists() && typeof window.aplicarDatosDesdeNube === "function") {
-                window.aplicarDatosDesdeNube(snap.data());
+            const data = snap.exists() ? snap.data() : { masterData: [] };
+            if (typeof window.aplicarDatosDesdeNube === "function") {
+                window.aplicarDatosDesdeNube(data);
+            } else {
+                window.pendingCloudData = data;
             }
         }, (err) => {
             console.error("Error escuchando cambios en Firestore:", err);
@@ -545,7 +549,7 @@
                         <input type="file" id="excelFileInput" accept=".xlsx, .xls" multiple onchange="handleFilesUpload(event)" style="padding:4px; font-size:11px;">
                     </label>
                     <div class="upload-info">
-                        <span id="loadedFilesCount">6 registros cargados</span>
+                        <span id="loadedFilesCount">0 registros cargados</span>
                         <button onclick="confirmClearData()" class="btn-danger" data-admin-only="true" style="padding: 3px 6px; font-size: 10px;">Borrar Todo</button>
                     </div>
 
@@ -999,7 +1003,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="form-section-box">
                     <div class="form-section-title"><span>03 y 04. Consignación de daños y testigos</span></div>
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; font-size:11px;">
@@ -1171,17 +1174,12 @@
         loadCustomPartsAndDamages();
 
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                const swCode = `
-                    const CACHE_NAME = 'auditoria-offline-v47';
-                    const urlsToCache = [location.href];
-                    self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))); });
-                    self.addEventListener('fetch', e => { e.respondWith(caches.match(e.request).then(response => response || fetch(e.request))); });
-                `;
-                const blob = new Blob([swCode], {type: 'text/javascript'});
-                const swUrl = URL.createObjectURL(blob);
-                navigator.serviceWorker.register(swUrl).catch(err => console.log('SW error:', err));
+            navigator.serviceWorker.getRegistrations().then(regs => {
+                regs.forEach(reg => reg.unregister());
             });
+            if (window.caches) {
+                caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+            }
         }
 
         function normalizeStr(str) {
@@ -1366,16 +1364,10 @@
             renderExecutiveCheckboxes();
             loadLocalStorageData();
             updateFilterCompanySelect();
-            if (masterData.length === 0) {
-                masterData = [
-                    { id: "2473710", ppu: "LPRV46", date: "25/09/2026", executive: "Bryan Elcorrobarrutia", company: "Seguros Falabella", aseguradora: "Cardif", status: "Aprobado", validDoc: "Sí", companyOwnership: "Sí", docOwnership: "Sí", docOwnershipComment: "", brand: "Sí", model: "Sí", version: "Sí", chassis: "Sí", color: "Sí", vehicleClass: "Liviano", vehicleUse: "Sí", km: "Sí", year: "Sí", kmYear: "Sí", superaKmAnio: false, kmMalIngresado: false, sinKmIngresado: false, omittedDamages: "No", dashboardSensors: "No", omittedDamagesList: [{part: "Parachoques trasero", damage: "Rayon", magnitude: "Leve"}], checkEngine: false, sensorAbs: false, sensorAirbag: false, darkPhotos: false, dirtyVehicle: false, notes: "folio \"0\"", auditFinalized: false },
-                    { id: "2471001", ppu: "PGKF77", date: "25/09/2026", executive: "Bryan Elcorrobarrutia", company: "HDI Seguros", aseguradora: "HDI", status: "Aprobado", validDoc: "Sí", companyOwnership: "Sí", docOwnership: "Sí", docOwnershipComment: "", brand: "Sí", model: "Sí", version: "Sí", chassis: "Sí", color: "Sí", vehicleClass: "Liviano", vehicleUse: "Sí", km: "Sí", year: "Sí", kmYear: "Sí", superaKmAnio: false, kmMalIngresado: false, sinKmIngresado: false, omittedDamages: "Sí", dashboardSensors: "No", omittedDamagesList: [], checkEngine: false, sensorAbs: false, sensorAirbag: false, darkPhotos: false, dirtyVehicle: false, notes: "vehículo sucio", auditFinalized: false },
-                    { id: "2473494", ppu: "HHHV66", date: "25/09/2026", executive: "Bryan Elcorrobarrutia", company: "HDI Seguros", aseguradora: "HDI", status: "Aprobado", validDoc: "Sí", companyOwnership: "Sí", docOwnership: "Sí", docOwnershipComment: "", brand: "Sí", model: "Sí", version: "Sí", chassis: "Sí", color: "Sí", vehicleClass: "Liviano", vehicleUse: "Sí", km: "Sí", year: "Sí", kmYear: "Sí", superaKmAnio: false, kmMalIngresado: false, sinKmIngresado: false, omittedDamages: "Sí", dashboardSensors: "No", omittedDamagesList: [], checkEngine: false, sensorAbs: false, sensorAirbag: false, darkPhotos: false, dirtyVehicle: false, notes: "foto lateral derecho borrosa", auditFinalized: false },
-                    { id: "2472652", ppu: "TZFF69", date: "25/09/2026", executive: "Bryan Elcorrobarrutia", company: "Otros Corredores", aseguradora: "FID", status: "Aprobado", validDoc: "Sí", companyOwnership: "Sí", docOwnership: "Sí", docOwnershipComment: "", brand: "Sí", model: "Sí", version: "Sí", chassis: "Sí", color: "Sí", vehicleClass: "Liviano", vehicleUse: "Sí", km: "Sí", year: "Sí", kmYear: "Sí", superaKmAnio: false, kmMalIngresado: false, sinKmIngresado: false, omittedDamages: "Sí", dashboardSensors: "No", omittedDamagesList: [], checkEngine: false, sensorAbs: false, sensorAirbag: false, darkPhotos: false, dirtyVehicle: false, notes: "Sin observaciones", auditFinalized: false },
-                    { id: "2473088", ppu: "GYTR51", date: "25/09/2026", executive: "Bryan Elcorrobarrutia", company: "Otros Corredores", aseguradora: "Cardif", status: "Aprobado", validDoc: "Sí", companyOwnership: "Sí", docOwnership: "Sí", docOwnershipComment: "", brand: "Sí", model: "Sí", version: "Sí", chassis: "Sí", color: "Sí", vehicleClass: "Liviano", vehicleUse: "Sí", km: "Sí", year: "Sí", kmYear: "Sí", superaKmAnio: false, kmMalIngresado: false, sinKmIngresado: false, omittedDamages: "Sí", dashboardSensors: "No", omittedDamagesList: [], checkEngine: false, sensorAbs: false, sensorAirbag: false, darkPhotos: false, dirtyVehicle: false, notes: "Sin observaciones", auditFinalized: false }
-                ];
-                saveLocalStorageData();
-                applyFilters();
+            applyFilters();
+            if (window.pendingCloudData && typeof window.aplicarDatosDesdeNube === "function") {
+                window.aplicarDatosDesdeNube(window.pendingCloudData);
+                window.pendingCloudData = null;
             }
         });
 
@@ -1997,7 +1989,6 @@
 
                 if (item.darkPhotos) hallazgosHtmlParts.push(`<span style="color: #065f46; font-weight: 600;">Fotos oscuras</span>`);
                 if (item.dirtyVehicle) hallazgosHtmlParts.push(`<span style="color: #065f46; font-weight: 600;">Vehículo sucio</span>`);
-                
                 if (item.checkEngine) hallazgosHtmlParts.push(`<span style="color: #be123c; font-weight: 600;">Check Engine</span>`);
                 if (item.sensorAbs) hallazgosHtmlParts.push(`<span style="color: #be123c; font-weight: 600;">Sensor ABS</span>`);
                 if (item.sensorAirbag) hallazgosHtmlParts.push(`<span style="color: #be123c; font-weight: 600;">Sensor Airbag</span>`);
@@ -2575,14 +2566,17 @@
             applyFilters();
         }
 
+        let hasLoadedFromCloud = false;
+
         async function syncToFirestore() {
-            if (isSyncingFromCloud) return;
+            if (isSyncingFromCloud || !hasLoadedFromCloud) return;
             if (!window.db || !window.dbConsts) return;
 
             const { doc, setDoc } = window.dbConsts;
             try {
+                const cleanMasterData = JSON.parse(JSON.stringify(masterData));
                 await setDoc(doc(window.db, "auditoria_interna", "estado_actual"), {
-                    masterData: masterData,
+                    masterData: cleanMasterData,
                     executiveList: EXECUTIVE_LIST,
                     companyOptions: getCompanyOptions(),
                     updatedAt: new Date().toISOString()
@@ -2593,6 +2587,7 @@
         }
 
         window.aplicarDatosDesdeNube = function(cloudData) {
+            hasLoadedFromCloud = true;
             if (!cloudData) return;
             isSyncingFromCloud = true;
             try {
